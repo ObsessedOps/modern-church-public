@@ -1,7 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+function getResend() {
+  return new Resend(process.env.RESEND_API_KEY);
+}
 
 // ─── Rate limiting (10 submissions per IP per hour) ─────
 const rateLimitMap = new Map<string, { count: number; resetAt: number }>();
@@ -75,7 +77,7 @@ export async function POST(req: NextRequest) {
       consultingDetails: consultingDetails ? esc(consultingDetails) : "",
     };
 
-    await resend.emails.send({
+    await getResend().emails.send({
       from: "Modern.Church <noreply@modern.church>",
       to: "jake.ganote@gmail.com",
       subject: `New Interest: ${s.name} from ${s.church || "Unknown Church"}`,

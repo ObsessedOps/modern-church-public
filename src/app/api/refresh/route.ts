@@ -126,7 +126,7 @@ async function refreshData(): Promise<string> {
 
   // ── Contributions ──────────────────────────────────────
 
-  const contributionData: Parameters<typeof prisma.contribution.createMany>[0]["data"] = [];
+  const contributionData: any[] = [];
 
   const regularGivers = [
     m("David", "Thompson"), m("Lisa", "Thompson"), m("Sarah", "Kim"),
