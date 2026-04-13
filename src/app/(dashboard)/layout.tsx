@@ -4,6 +4,7 @@ import { PermissionsProvider } from "@/components/providers/PermissionsProvider"
 import { getServerSession } from "@/lib/server-auth";
 import { prisma } from "@/lib/prisma";
 import PageViewTracker from "@/components/analytics/PageViewTracker";
+import { DataFreshener } from "@/components/analytics/DataFreshener";
 
 export const dynamic = "force-dynamic";
 
@@ -52,6 +53,7 @@ export default async function DashboardLayout({
     >
       <AppShell campuses={campuses} demoRoles={DEMO_ROLES} activeDemoRole={demoRole} activeDemoRoleLabel={activeDemoRoleLabel}>
         <PageViewTracker />
+        <DataFreshener />
         {children}
       </AppShell>
     </PermissionsProvider>
